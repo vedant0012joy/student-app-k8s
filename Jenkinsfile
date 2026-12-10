@@ -6,7 +6,14 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/vedant0012joy/student-app-k8s.git'
             }
         }
-         
+        
+        stage('Backend Build') {
+            steps {
+                dir('backend') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+  
         stage('Build Backend Image') {
             steps {
                 echo 'Building Backend Docker Image'
