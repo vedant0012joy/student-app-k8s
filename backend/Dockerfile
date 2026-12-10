@@ -3,6 +3,6 @@ COPY . /opt/
 WORKDIR /opt
 RUN mvn clean package -DskipTests
 WORKDIR target/
-EXPOSE 8080
+EXPOSE 8081
 ENTRYPOINT ["java","-jar"]
 CMD ["student-registration-backend-0.0.1-SNAPSHOT.jar"]
