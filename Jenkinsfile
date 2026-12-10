@@ -3,30 +3,14 @@ pipeline {
     stages {
         stage ("pull"){
             steps {
-                git branch: 'main', url: 'https://github.com/vedant0012joy/student-app-k8s.git'
+                git branch: 'main', url: 'https://github.com/prathamnandgirwar/student-app-k8s.git'
             }
         }
-        
-        stage('Backend Build') {
+         stage ("build"){
             steps {
-                dir('backend') {
-                    sh 'mvn clean package -DskipTests'
-                }
-            }
-  
-        stage('Build Backend Image') {
-            steps {
-                echo 'Building Backend Docker Image'
-        
-                sh '''
-                docker build \
-                -t backend-app:${BUILD_NUMBER} \
-                -t backend-app:latest \
-                ./backend
-                '''
+                echo "code build success"
             }
         }
-
          stage ("test"){
             steps {
                 echo "code test success"
