@@ -3,14 +3,23 @@ pipeline {
     stages {
         stage ("pull"){
             steps {
-                git branch: 'main', url: 'https://github.com/prathamnandgirwar/student-app-k8s.git'
+                git branch: 'main', url: 'https://github.com/vedant0012joy/student-app-k8s.git'
             }
         }
-         stage ("build"){
+         
+        stage('Build Backend Image') {
             steps {
-                echo "code build success"
+                echo 'Building Backend Docker Image'
+        
+                sh '''
+                docker build \
+                -t backend-app:${BUILD_NUMBER} \
+                -t backend-app:latest \
+                ./backend
+                '''
             }
         }
+
          stage ("test"){
             steps {
                 echo "code test success"
